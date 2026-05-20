@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E-Banking Home - Your Digital Financial Partner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #0077b6;
+      --secondary-color: #00b4d8;
+      --accent-color: #fca311;
+      --text-color: #333;
+      --light-bg: #e0f7fa;
+      --dark-bg: #03045e;
+      --panel-bg: #ffffff;
+      --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.08);
+      --shadow-medium: 0 10px 25px rgba(0, 0, 0, 0.12);
+      --border-radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light-bg);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--primary-color);
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: var(--secondary-color);
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 20px 0;
+      box-shadow: var(--shadow-medium);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .logo {
+      font-size: 1.8em;
+      font-weight: 700;
+      color: white;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+    }
+
+    .nav-links li {
+      margin-left: 30px;
+    }
+
+    .nav-links a {
+      color: white;
+      font-weight: 400;
+      transition: color 0.3s ease, transform 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      display: block;
+      margin-top: 5px;
+      right: 0;
+      background: var(--accent-color);
+      transition: width 0.4s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+      left: 0;
+      background: var(--accent-color);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-color);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-bg) 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at center, rgba(255,255,255,0.05) 1%, transparent 10%),
+                    radial-gradient(circle at center, rgba(255,255,255,0.03) 1%, transparent 20%);
+        animation: rotateBg 40s linear infinite;
+        opacity: 0.6;
+    }
+
+    @keyframes rotateBg {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+
+    .hero-content {
+      max-width: 900px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 3.5em;
+      margin-bottom: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.3em;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 1.1em;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      color: white;
+      box-shadow: var(--shadow-light);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-color);
+    }
+
+    .btn-primary:hover {
+      background-color: #ffb84d;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(252, 163, 17, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border: 2px solid white;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
+    }
+
+    /* Main Content Sections */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 2.5em;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--accent-color);
+      border-radius: 2px;
+    }
+
+    /* Features Section */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: var(--panel-bg);
+      padding: 30px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-light);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .feature-card i {
+      font-size: 3.5em;
+      color: var(--secondary-color);
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5em;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .feature-card p {
+      font-size: 1em;
+      color: #666;
+    }
+
+    /* Access Panels (Login/Admin) */
+    .access-panels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+      margin-top: 60px;
+      margin-bottom: 80px;
+    }
+
+    .panel-link {
+      text-decoration: none;
+      display: block; /* Ensure the entire area is clickable */
+    }
+
+    .access-panel {
+      background: linear-gradient(145deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      border-radius: var(--border-radius);
+      padding: 60px 40px;
+      width: 320px;
+      text-align: center;
+      box-shadow: var(--shadow-medium);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .access-panel::before {
+        content: '';
+        position: absolute;
+        top: -20px;
+        left: -20px;
+        right: -20px;
+        bottom: -20px;
+        background: rgba(255,255,255,0.1);
+        z-index: 0;
+        transform: rotate(45deg);
+        transition: transform 0.4s ease;
+        opacity: 0;
+    }
+
+    .access-panel:hover::before {
+        transform: rotate(0deg);
+        opacity: 1;
+    }
+
+    .access-panel:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .access-panel i {
+      font-size: 4em;
+      margin-bottom: 25px;
+      color: white; /* Changed icon color to white for contrast */
+      position: relative;
+      z-index: 1;
+    }
+
+    .access-panel h2 {
+      font-size: 2em;
+      margin-bottom: 15px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .access-panel p {
+      font-size: 1.1em;
+      opacity: 0.9;
+      position: relative;
+      z-index: 1;
+    }
+
+
+    /* Testimonials Section */
+    .testimonials {
+        background-color: var(--dark-bg);
+        color: white;
+        padding: 80px 20px;
+        margin-top: 60px;
+    }
+
+    .testimonials .section-title {
+        color: white;
+    }
+
+    .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .testimonial-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(5px);
+        border-radius: var(--border-radius);
+        padding: 30px;
+        box-shadow: var(--shadow-medium);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .testimonial-card .quote {
+        font-style: italic;
+        font-size: 1.1em;
+        margin-bottom: 20px;
+        color: #e0f2f7;
+    }
+
+    .testimonial-card .author {
+        font-weight: 600;
+        font-size: 1.1em;
+        color: var(--accent-color);
+        margin-top: auto; /* Pushes author to the bottom */
+    }
+
+    .testimonial-card .rating i {
+        color: var(--accent-color);
+        margin-right: 2px;
+    }
+
+    /* About Section */
+    .about-us {
+        padding: 80px 20px;
+        background-color: var(--panel-bg);
+        text-align: center;
+    }
+
+    .about-content {
+        max-width: 900px;
+        margin: 0 auto;
+        color: #555;
+    }
+
+    .about-content h2 {
+        color: var(--primary-color);
+        margin-bottom: 20px;
+        font-size: 2em;
+        font-weight: 600;
+    }
+
+    .about-content p {
+        margin-bottom: 20px;
+        font-size: 1.1em;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark-bg);
+      color: #e0f2f7;
+      padding: 40px 20px;
+      font-size: 0.9em;
+      text-align: center;
+      box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+      margin-top: auto;
+    }
+
+    .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 30px;
+    }
+
+    .footer-section {
+        flex: 1;
+        min-width: 200px;
+        text-align: left;
+    }
+
+    .footer-section h3 {
+        color: var(--accent-color);
+        margin-bottom: 15px;
+        font-size: 1.2em;
+        font-weight: 600;
+    }
+
+    .footer-section p, .footer-section ul {
+        margin-bottom: 10px;
+        color: #bbdefb;
+    }
+
+    .footer-section ul {
+        list-style: none;
+    }
+
+    .footer-section ul li a {
+        color: #bbdefb;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .footer-section ul li a:hover {
+        color: var(--accent-color);
+        transform: translateX(5px);
+    }
+
+    .social-icons {
+        margin-top: 20px;
+    }
+
+    .social-icons a {
+        color: white;
+        font-size: 1.5em;
+        margin-right: 15px;
+        transition: color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+        color: var(--accent-color);
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding-top: 30px;
+        margin-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #90caf9;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .nav-links {
+        margin-top: 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links li {
+        margin-left: 0;
+      }
+
+      .hero h1 {
+        font-size: 2.5em;
+      }
+
+      .hero p {
+        font-size: 1em;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .section-title {
+        font-size: 2em;
+      }
+
+      .footer-content {
+          flex-direction: column;
+          align-items: center;
+      }
+
+      .footer-section {
+          text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">TrustWell Bank</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#access">Login</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul> 
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Your Future of Finance, Today.</h1>
+      <p>Experience seamless, secure, and smart banking from anywhere, anytime.</p>
+      <div class="cta-buttons">
+        <a href="home2.html" class="btn btn-primary">Get Started Now User</a>
+        <a href="#features" class="btn btn-secondary">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section id="features">
+      <h2 class="section-title">Why Choose E-Banking?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Top-Tier Security</h3>
+          <p>Your transactions and data are protected with advanced encryption and multi-factor authentication.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-mobile-alt"></i>
+          <h3>Mobile Accessibility</h3>
+          <p>Manage your finances on the go with our intuitive and powerful mobile app.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-chart-line"></i>
+          <h3>Smart Financial Tools</h3>
+          <p>Gain insights with budgeting tools, spending analytics, and investment trackers.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-headset"></i>
+          <h3>24/7 Support</h3>
+          <p>Our dedicated support team is always ready to assist you, day or night.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="access">
+      <h2 class="section-title">Access Your Account</h2>
+      <div class="access-panels">
+        <a href="home2.html" class="panel-link">
+          <div class="access-panel">
+            <i class="fas fa-user"></i>
+            <h2>User Login</h2>
+            <p>Access your personal banking dashboard to manage accounts, make transfers, and more.</p>
+          </div>
+        </a>
+        <a href="al.html" class="panel-link">
+          <div class="access-panel">
+            <i class="fas fa-user-shield"></i>
+            <h2>Manager</h2>
+            <p>For administrators to manage system operations, user accounts, and security settings.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <section id="testimonials" class="testimonials">
+    <h2 class="section-title">What Our Customers Say</h2>
+    <div class="testimonial-grid">
+        <div class="testimonial-card">
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="quote">"E-Banking has transformed how I manage my money. The app is incredibly user-friendly and secure. Highly recommended!"</p>
+            <p class="author">- Jane D., Small Business Owner</p>
+        </div>
+        <div class="testimonial-card">
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            </div>
+            <p class="quote">"The customer support is exceptional. They resolved my query quickly and efficiently. A truly reliable banking partner."</p>
+            <p class="author">- Mark S., Freelancer</p>
+        </div>
+        <div class="testimonial-card">
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="quote">"I love the financial insights feature! It helps me stay on top of my budget and savings goals effortlessly."</p>
+            <p class="author">- Emily R., Student</p>
+        </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-us">
+      <h2 class="section-title">About E-Banking</h2>
+      <div class="about-content">
+          <p>At E-Banking, we believe in making finance simple, secure, and accessible for everyone. Established in 2020, our mission is to empower individuals and businesses with cutting-edge digital banking solutions that cater to their evolving financial needs.</p>
+          <p>We are committed to innovation, security, and exceptional customer service. Our platform is built on robust technology, ensuring that your money and data are always safe, while providing you with a seamless and intuitive banking experience. Join us and discover the future of banking.</p>
+      </div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-content">
+        <div class="footer-section about">
+            <h3>E-Banking</h3>
+            <p>Your trusted partner for secure and smart digital banking solutions. We're here to help you achieve your financial goals.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="footer-section links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+        <div class="footer-section contact-info">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Digital Way, FinTech City, FC 45678</p>
+            <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+            <p><i class="fas fa-envelope"></i> support@ebanking.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 E-Banking System. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

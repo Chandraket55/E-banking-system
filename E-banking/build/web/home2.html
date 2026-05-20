@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to E-Banking - Secure & Simple Online Banking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #0077b6;
+      --secondary-color: #00b4d8;
+      --text-color: #333;
+      --light-gray: #f0f4f7;
+      --white-color: #ffffff;
+      --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      --border-radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--light-gray);
+      color: var(--text-color);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Navigation */
+    .main-header {
+      background : var(--white-color);
+      padding: 15px 0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .logo {
+      font-size: 1.8em;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .nav-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 700;
+      margin-left: 25px;
+      padding: 10px 20px;
+      border-radius: 50px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .nav-links a.btn-login {
+      border: 2px solid var(--primary-color);
+    }
+    .nav-links a.btn-login:hover {
+      background-color: var(--primary-color);
+      color: var(--white-color);
+    }
+
+    .nav-links a.btn-register {
+      background-color: var(--primary-color);
+      color: var(--white-color);
+      border: 2px solid var(--primary-color);
+    }
+    .nav-links a.btn-register:hover {
+      background-color: var(--secondary-color);
+      border-color: var(--secondary-color);
+    }
+
+    /* Hero Section */
+    .hero {
+      background-image: linear-gradient(to right, rgba(0, 119, 182, 0.8), rgba(0, 180, 216, 0.8)), url('https://images.unsplash.com/photo-1601597111158-2f9edc420c15?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      color: var(--white-color);
+      text-align: center;
+      padding: 120px 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2em;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .hero-content p {
+      font-size: 1.3em;
+      font-weight: 300;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    /* Features Section */
+    .features {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2.5em;
+      margin-bottom: 50px;
+      color: var(--primary-color);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-item {
+      background: var(--white-color);
+      padding: 40px 25px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-item i {
+      font-size: 3.5em;
+      color: var(--secondary-color);
+      margin-bottom: 20px;
+    }
+
+    .feature-item h3 {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+    }
+
+    .feature-item p {
+      font-size: 1em;
+      color: #666;
+    }
+    
+    /* Call to Action Section */
+    .cta-section {
+        background-color: var(--primary-color);
+        padding: 60px 20px;
+        text-align: center;
+        color: var(--white-color);
+    }
+
+    .cta-section h2 {
+        font-size: 2.2em;
+        margin-bottom: 25px;
+    }
+
+    .btn-cta {
+        background: var(--white-color);
+        color: var(--primary-color);
+        padding: 15px 35px;
+        text-decoration: none;
+        border-radius: 50px;
+        font-size: 1.1em;
+        font-weight: 700;
+        transition: background-color 0.3s, color 0.3s, transform 0.3s;
+        display: inline-block;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    .btn-cta:hover {
+        background-color: var(--light-gray);
+        transform: translateY(-3px);
+    }
+
+
+    /* Footer */
+    footer {
+      background-color: #34495e;
+      color: var(--white-color);
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 0;
+    }
+    
+    .footer-links {
+        margin-bottom: 20px;
+    }
+    .footer-links a {
+        color: var(--white-color);
+        text-decoration: none;
+        margin: 0 15px;
+        transition: color 0.3s;
+    }
+    .footer-links a:hover {
+        color: var(--secondary-color);
+    }
+
+    .footer-copyright {
+      font-size: 0.9em;
+      color: #bdc3c7;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+      }
+      .logo {
+        margin-bottom: 15px;
+      }
+      .hero-content h1 {
+        font-size: 2.5em;
+      }
+      .hero-content p {
+        font-size: 1.1em;
+      }
+      .section-title {
+        font-size: 2em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="container navbar">
+      <a href="#" class="logo"><i class="fas fa-university"></i> TrustWell Bank</a>
+      <nav class="nav-links">
+        <a href="userlogin.html" class="btn btn-login">Login</a>
+        <a href="registraion.html" class="btn btn-register">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Smart Banking for Modern Life</h1>
+        <p>Manage your finances with ease and confidence. Join us today for a seamless, secure, and fast digital banking experience.</p>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title">Everything You Need in One Place</h2>
+        <div class="features-grid">
+          <div class="feature-item">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Ironclad Security</h3>
+            <p>Your security is our priority. We use state-of-the-art encryption to protect your data.</p>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-exchange-alt"></i>
+            <h3>Instant Transfers</h3>
+            <p>Send and receive money in real-time, anytime, anywhere, with just a few clicks.</p>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-headset"></i>
+            <h3>24/7 Support</h3>
+            <p>Our dedicated support team is available around the clock to assist you with any questions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Get Started?</h2>
+            <p style="margin-bottom: 30px; opacity: 0.9;">Open your secure digital account in just a few minutes.</p>
+            <a href="registraion.html" class="btn-cta">Create Account Now</a>
+        </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Contact Support</a>
+        </div>
+      <p class="footer-copyright">&copy; 2025 E-Banking System. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
